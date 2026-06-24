@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a deterministic JSON traffic summary."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["document_or_report", "generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Parse a small access log, compute distinct-client and path-frequency statistics, and emit an exact deterministic JSON schema."
+solution_explanation = "Read each non-empty log record, count requests and distinct client IPs, count request paths, apply the documented lexicographic tie-break, and serialize the report."
+verification_explanation = "Verify that the input log is byte-for-byte unchanged, parse the report as strict UTF-8 JSON with the exact schema, and independently recompute each required metric from the log."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
